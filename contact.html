@@ -1,16 +1,21 @@
 <section class="contact-section">
-  <h2>Send a Message</h2>
+  <h2>Contact Me</h2>
 
   <form action="https://formspree.io/f/xgvanzwp" method="POST" class="contact-form">
-    <label for="name">Name</label><br>
-    <input type="text" id="name" name="name" required><br><br>
+    
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required>
 
-    <label for="email">Email</label><br>
-    <input type="email" id="email" name="_replyto" required><br><br>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="_replyto" placeholder="Your email" required>
 
-    <label for="message">Message</label><br>
-    <textarea id="message" name="message" rows="6" required></textarea><br><br>
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="Subject of your message" required>
 
-    <button type="submit">Send</button>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+    
   </form>
 </section>
