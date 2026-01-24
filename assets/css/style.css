@@ -6,11 +6,13 @@ body {
   line-height: 1.6;
 }
 
+/* Header */
 header {
   text-align: center;
   margin-bottom: 30px;
 }
 
+/* Navigation */
 nav a {
   margin: 0 10px;
   text-decoration: none;
@@ -21,16 +23,22 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* Intro section */
 .intro {
-  display: flex;
-  gap: 20px;
+  text-align: center;      /* center everything */
+  margin-top: 30px;
 }
 
-.intro img {
+/* Profile image */
+.profile-img {
+  display: block;          /* required for centering */
+  margin: 0 auto;
   width: 180px;
-  border-radius: 8px;
+  border-radius: 50%;      /* circular image */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
+/* Footer */
 footer {
   margin-top: 50px;
   text-align: center;
