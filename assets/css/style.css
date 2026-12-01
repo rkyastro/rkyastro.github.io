@@ -316,3 +316,63 @@ a.card .card-kicker { color: var(--accent); font-size: .85rem; font-weight: 600;
   cursor: pointer;
 }
 .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--surface); padding: 20px; display: grid; gap: 2px; }
+.stat-num { font-family: var(--font-serif); font-size: 2rem; font-weight: 600; color: var(--accent); line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+
+/* ---------- Tables ---------- */
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--surface); }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; font-size: .85rem; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td:nth-child(n+2) { white-space: nowrap; }
+@media (max-width: 640px) { td:nth-child(n+2) { white-space: normal; } }
+
+/* ---------- Lists ---------- */
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: .55em; }
+.plain-list li::marker { color: var(--muted); }
+
+.pub-list.numbered { list-style: decimal; padding-left: 2.4em; }
+.pub-list.numbered li::marker { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pub-note {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: .8rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+/* ---------- Print (used for the CV PDF) ---------- */
+
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --border: #ddd; --accent: #1f4e8c; --accent-soft: #fff; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  .site-header, .site-footer, .btn-row, .no-print { display: none !important; }
+  main { padding: 0; }
+  .container { max-width: none; padding: 0; }
+  section + section { margin-top: 18pt; }
+  .section-title { font-size: 13pt; margin-bottom: 6pt; break-after: avoid; }
+  .timeline li, .pub-list li { padding: 5pt 0; break-inside: avoid; }
+  .page-lede { margin-bottom: 10pt; }
+  a { color: inherit; }
+  .pub-note { background: none; padding: 0; }
+}
