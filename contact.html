@@ -1,28 +1,104 @@
-<section class="contact-section">
-  <h2>Contact Me</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Ram K. Yadav</title>
+  <meta name="description" content="Contact Dr. Ram K. Yadav for research collaboration, students and outreach.">
+  <meta name="author" content="Ram K. Yadav">
+  <link rel="canonical" href="https://ramkeshyadav.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Ram K. Yadav">
+  <meta property="og:description" content="Contact Dr. Ram K. Yadav for research collaboration, students and outreach.">
+  <meta property="og:url" content="https://ramkeshyadav.com/contact.html">
+  <meta property="og:image" content="https://ramkeshyadav.com/assets/img/rky.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e8c'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ERY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js"></script>
+</head>
+<body>
 
-  <form action="https://formspree.io/f/xgvanzwp" method="POST" class="contact-form">
-    <div class="form-group">
-     <label for="name">Your Name</label>
-     <input type="text" id="name" name="name" placeholder="Your full name" required>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Ram K. Yadav</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">Contact</h1>
+    <p class="page-lede">I welcome enquiries about research collaboration, student projects and
+    outreach. Please use the form below and I will get back to you.</p>
+
+    <div class="grid" style="grid-template-columns:minmax(0,1fr)">
+      <section class="card">
+        <form action="https://formspree.io/f/xgvanzwp" method="POST" class="contact-form">
+          <input type="hidden" name="_subject" value="New message via ramkeshyadav.com">
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="_replyto" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </section>
+
+      <section class="grid grid-2" style="margin-top:0">
+        <div class="card">
+          <h3>Affiliation</h3>
+          <p class="muted">National Astronomical Research Institute of Thailand (NARIT)<br>Chiang Mai, Thailand</p>
+        </div>
+        <div class="card">
+          <h3>Elsewhere</h3>
+          <p class="muted">
+            <a href="https://orcid.org/0000-0002-6740-7425">ORCID</a> &middot;
+            <a href="https://scholar.google.com/citations?user=fZTVkooAAAAJ">Google Scholar</a> &middot;
+            <a href="https://www.researchgate.net/profile/Ram_Yadav8">ResearchGate</a>
+          </p>
+        </div>
+      </section>
     </div>
-<br>
-    <div class="form-group">    
-      <label for="email">Email</label>
-      <input type="email" id="email" name="_replyto" placeholder="Your email" required>
-    </div>      
-<br>
-    <div class="form-group">      
-      <label for="subject">Subject</label>
-      <input type="text" id="subject" name="subject" placeholder="Subject of your message" required>
-    </div>    
-<br>
-    <div class="form-group"> 
-      <label for="message">Message</label>
-      <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
-    </div> 
+  </div>
+</main>
 
-    <button type="submit">Send Message</button>
-    
-  </form>
-</section>
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; <span id="year">2026</span> Ram K. Yadav</span>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=fZTVkooAAAAJ">Google Scholar</a>
+      <a href="https://ui.adsabs.harvard.edu/user/libraries/19Qi2E6JT5GjgsFhp8IwIw">NASA ADS</a>
+      <a href="https://orcid.org/0000-0002-6740-7425">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Ram_Yadav8">ResearchGate</a>
+      <button class="theme-toggle" type="button" id="theme-toggle">Theme</button>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
