@@ -316,3 +316,144 @@ a.card .card-kicker { color: var(--accent); font-size: .85rem; font-weight: 600;
   cursor: pointer;
 }
 .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--surface); padding: 20px; display: grid; gap: 2px; }
+.stat-num { font-family: var(--font-serif); font-size: 2rem; font-weight: 600; color: var(--accent); line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+
+/* ---------- Tables ---------- */
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--surface); }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; font-size: .85rem; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td:nth-child(n+2) { white-space: nowrap; }
+@media (max-width: 640px) { td:nth-child(n+2) { white-space: normal; } }
+
+/* ---------- Lists ---------- */
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: .55em; }
+.plain-list li::marker { color: var(--muted); }
+
+.pub-list.numbered { list-style: decimal; padding-left: 2.4em; }
+.pub-list.numbered li::marker { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pub-note {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: .8rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+/* ---------- Print (used for the CV PDF) ---------- */
+
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --border: #ddd; --accent: #1f4e8c; --accent-soft: #fff; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  .site-header, .site-footer, .btn-row, .no-print { display: none !important; }
+  main { padding: 0; }
+  .container { max-width: none; padding: 0; }
+  section + section { margin-top: 18pt; }
+  .section-title { font-size: 13pt; margin-bottom: 6pt; break-after: avoid; }
+  .timeline li, .pub-list li { padding: 5pt 0; break-inside: avoid; }
+  .page-lede { margin-bottom: 10pt; }
+  a { color: inherit; }
+  .pub-note { background: none; padding: 0; }
+}
+
+/* ==========================================================================
+   v3: hero band, eyebrows, research art cards, projects, people
+   ========================================================================== */
+
+main:has(.hero-band) { padding-top: 0; }
+
+.hero-band {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #1b2b4d 0%, #0b1222 60%, #070b16 100%);
+  color: #eef2f8;
+  text-align: center;
+  padding: 64px 0 72px;
+}
+.hero-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hero-band .hero-photo {
+  width: 150px; border: 3px solid rgba(255,255,255,.85);
+  box-shadow: 0 0 0 6px rgba(156,194,255,.15), 0 10px 30px rgba(0,0,0,.4);
+  margin-bottom: 22px;
+}
+@media (min-width: 760px) { .hero-band .hero-photo { width: 168px; } }
+.hero-band h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.1rem); margin-bottom: .2em; }
+.hero-tag { color: #a9c9ff; font-size: clamp(1.05rem, 2.2vw, 1.25rem); margin-bottom: 1em; }
+.hero-lede { max-width: 62ch; color: #cdd6e4; margin: 0 auto 1em; }
+.hero-aff { color: #93a1b8; font-size: .93rem; margin-bottom: 1.6em; }
+.btn-row.center { justify-content: center; }
+.btn-light { background: #fff; color: #10203f; border-color: #fff; }
+.btn-light:hover { background: #dce8ff; border-color: #dce8ff; color: #10203f; }
+.btn-ghost { background: transparent; color: #eef2f8; border-color: rgba(255,255,255,.35); }
+.btn-ghost:hover { border-color: #fff; color: #fff; }
+
+.band-first { margin-top: 64px; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 600;
+  color: var(--accent); margin-bottom: .5em;
+}
+.big-title { font-size: clamp(1.6rem, 3.2vw, 2rem); margin-bottom: .9em; }
+
+.bio-grid { display: grid; gap: 28px; }
+@media (min-width: 860px) { .bio-grid { grid-template-columns: 1fr 300px; gap: 40px; } }
+.glance {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; align-self: start; font-size: .93rem;
+}
+.glance h3 { font-size: 1.05rem; margin-bottom: .8em; }
+.glance dl { margin: 0; display: grid; gap: 10px; }
+.glance dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.glance dd { margin: 0; }
+
+/* research art cards */
+.art-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.art { background: radial-gradient(ellipse at 50% 40%, #16264a, #0a1020 75%); aspect-ratio: 2 / 1; }
+.art svg { width: 100%; height: 100%; display: block; }
+.art-body { padding: 20px 22px 22px; }
+.art-card .more { color: var(--accent); font-size: .9rem; font-weight: 500; }
+
+/* projects */
+.project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.project-head h3 { margin-bottom: .2em; }
+.role-pill {
+  flex: none; font-size: .75rem; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.project-fac { font-size: .85rem; color: var(--muted); margin-bottom: .7em; }
+.project { border-top: 3px solid var(--accent); }
+
+/* people */
+.person { display: flex; gap: 16px; align-items: flex-start; }
+.avatar {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-serif); font-weight: 600; font-size: 1.05rem;
+  color: #fff; background: linear-gradient(135deg, #1f4e8c, #3f78c7);
+}
+.person h3 { font-size: 1.05rem; margin-bottom: .1em; }
+.person-role { font-size: .85rem; color: var(--accent); margin-bottom: .5em; }
+.person p.muted { font-size: .92rem; }
+
+section[id] { scroll-margin-top: 90px; }
