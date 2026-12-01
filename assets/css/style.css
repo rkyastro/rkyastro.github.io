@@ -457,3 +457,12 @@ main:has(.hero-band) { padding-top: 0; }
 .person p.muted { font-size: .92rem; }
 
 section[id] { scroll-margin-top: 90px; }
+
+/* group photo */
+.group-photo { margin: 0 0 24px; }
+.group-photo img {
+  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.group-photo figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.person p.muted:empty { display: none; }
